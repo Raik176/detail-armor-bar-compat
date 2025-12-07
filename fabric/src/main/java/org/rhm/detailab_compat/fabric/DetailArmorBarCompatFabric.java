@@ -20,11 +20,12 @@ import net.minecraft.core.registries.BuiltInRegistries;
 /*import net.minecraft.core.Registry;*/
 
 //? if >=1.21.5 {
-/*import net.minecraft.core.Holder;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import java.util.Optional;
-*///?} else
-import net.minecraft.world.item.ArmorItem;
+//?} else {
+/*import net.minecraft.world.item.ArmorItem;
+*///?}
 
 public class DetailArmorBarCompatFabric implements ClientModInitializer {
 	@Override
@@ -34,23 +35,23 @@ public class DetailArmorBarCompatFabric implements ClientModInitializer {
 				DetailArmorBarCompatCommon.CompatInfo info = DetailArmorBarCompatCommon.MOD_COMPATS.get(itemId);
 
 				//? if >=1.21.5 {
-				/*Optional<Holder.Reference<Item>> optionalItem = itemRegistry().get(itemId);
+				Optional<Holder.Reference<Item>> optionalItem = itemRegistry().get(itemId);
 				if (optionalItem.isEmpty())
 					continue;
 				Item item = optionalItem.get().value();
-				*///?} else {
-					if (!itemRegistry().containsKey(itemId))
-						continue;
-					Item item = itemRegistry().get(itemId);
-					//?}
+				//?} else {
+				/*if (!itemRegistry().containsKey(itemId))
+					continue;
+				Item item = itemRegistry().get(itemId);
+				*///?}
 
 				//? if >= 1.21.5 {
-				/*if (item.getDefaultInstance().has(DataComponents.EQUIPPABLE)) { // hope this is kinda right lol
+				if (item.getDefaultInstance().has(DataComponents.EQUIPPABLE)) { // hope this is kinda right lol
 					DetailArmorBarAPI.customArmorBarBuilder().armor(item).render((stack) -> new ArmorBarRenderManager(
-				*///?} else {
-				if (item instanceof ArmorItem armorItem) {
+				//?} else {
+				/*if (item instanceof ArmorItem armorItem) {
 					DetailArmorBarAPI.customArmorBarBuilder().armor(armorItem).render((stack) -> new ArmorBarRenderManager(
-				//?}
+				*///?}
 							info.getLocation(),
 							info.getSize(),
 							info.getSize(),
