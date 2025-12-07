@@ -67,7 +67,7 @@ dependencies {
     shadowBundle(project(common.path, "transformProductionFabric")) { isTransitive = false }
 
     //TODO: more stable approach?
-    if (minecraft == "1.21.5") {
+    if (minecraft >= "1.21.5") {
         modImplementation("maven.modrinth:detail-armor-bar-reconstructed:${common.mod.dep("detailab_fabric")}")
     } else {
         modImplementation("curse.maven:detailab-506898:${common.mod.dep("detailab_fabric")}")

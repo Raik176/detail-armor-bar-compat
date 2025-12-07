@@ -23,8 +23,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 /*import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import java.util.Optional;
-*///?} else
+*///?} else {
 import net.minecraft.world.item.ArmorItem;
+//?}
 
 public class DetailArmorBarCompatFabric implements ClientModInitializer {
 	@Override
@@ -39,10 +40,10 @@ public class DetailArmorBarCompatFabric implements ClientModInitializer {
 					continue;
 				Item item = optionalItem.get().value();
 				*///?} else {
-					if (!itemRegistry().containsKey(itemId))
-						continue;
-					Item item = itemRegistry().get(itemId);
-					//?}
+				if (!itemRegistry().containsKey(itemId))
+					continue;
+				Item item = itemRegistry().get(itemId);
+				//?}
 
 				//? if >= 1.21.5 {
 				/*if (item.getDefaultInstance().has(DataComponents.EQUIPPABLE)) { // hope this is kinda right lol
